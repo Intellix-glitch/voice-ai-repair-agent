@@ -1,0 +1,137 @@
+{
+  "langsmith_enabled": false,
+  "langsmith_project": null,
+  "note": "LANGSMITH_API_KEY is not set, so no remote traces were uploaded. Each run below is tagged success/failure; set the key and re-run to share them.",
+  "traces": [
+    {
+      "run_name": "call-V005-case-5",
+      "thread_id": "20261228-084850-3804bb-V005",
+      "test_case": "5",
+      "customer_id": "C005",
+      "visit_id": "V005",
+      "tags": [
+        "trace:success",
+        "customer-call",
+        "langgraph"
+      ],
+      "langsmith_enabled": false
+    },
+    {
+      "run_name": "call-V001-case-1",
+      "thread_id": "20261228-084850-3804bb-V001",
+      "test_case": "1",
+      "customer_id": "C001",
+      "visit_id": "V001",
+      "tags": [
+        "trace:failure",
+        "customer-call",
+        "langgraph"
+      ],
+      "langsmith_enabled": false
+    },
+    {
+      "run_name": "call-V002-case-2",
+      "thread_id": "20261228-084850-3804bb-V002",
+      "test_case": "2",
+      "customer_id": "C002",
+      "visit_id": "V002",
+      "tags": [
+        "trace:failure",
+        "customer-call",
+        "langgraph"
+      ],
+      "langsmith_enabled": false
+    },
+    {
+      "run_name": "call-V003-case-3",
+      "thread_id": "20261228-084850-3804bb-V003",
+      "test_case": "3",
+      "customer_id": "C003",
+      "visit_id": "V003",
+      "tags": [
+        "trace:handled",
+        "customer-call",
+        "langgraph"
+      ],
+      "langsmith_enabled": false
+    },
+    {
+      "run_name": "call-V004-case-4",
+      "thread_id": "20261228-084850-3804bb-V004",
+      "test_case": "4",
+      "customer_id": "C004",
+      "visit_id": "V004",
+      "tags": [
+        "trace:failure",
+        "customer-call",
+        "langgraph"
+      ],
+      "langsmith_enabled": false
+    },
+    {
+      "run_name": "call-V006-case-6",
+      "thread_id": "20261228-084850-3804bb-V006",
+      "test_case": "6",
+      "customer_id": "C006",
+      "visit_id": "V006",
+      "tags": [
+        "trace:handled",
+        "customer-call",
+        "langgraph"
+      ],
+      "langsmith_enabled": false
+    },
+    {
+      "run_name": "call-V007-case-7",
+      "thread_id": "20261228-084850-3804bb-V007",
+      "test_case": "7",
+      "customer_id": "C007",
+      "visit_id": "V007",
+      "tags": [
+        "trace:failure",
+        "customer-call",
+        "langgraph"
+      ],
+      "langsmith_enabled": false
+    },
+    {
+      "run_name": "call-V008-case-8",
+      "thread_id": "20261228-084850-3804bb-V008",
+      "test_case": "8",
+      "customer_id": "C008",
+      "visit_id": "V008",
+      "tags": [
+        "trace:handled",
+        "customer-call",
+        "langgraph"
+      ],
+      "langsmith_enabled": false
+    },
+    {
+      "run_name": "call-V009-case-normal-hi",
+      "thread_id": "20261228-084850-3804bb-V009",
+      "test_case": "normal-hi",
+      "customer_id": "C009",
+      "visit_id": "V009",
+      "tags": [
+        "trace:success",
+        "customer-call",
+        "langgraph"
+      ],
+      "langsmith_enabled": false
+    },
+    {
+      "run_name": "call-V010-case-normal-en",
+      "thread_id": "20261228-084850-3804bb-V010",
+      "test_case": "normal-en",
+      "customer_id": "C010",
+      "visit_id": "V010",
+      "tags": [
+        "trace:success",
+        "customer-call",
+        "langgraph"
+      ],
+      "langsmith_enabled": false
+    }
+  ]
+}

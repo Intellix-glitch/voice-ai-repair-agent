@@ -1,0 +1,96 @@
+{
+  "service": "Home Appliance Repair (mock data)",
+  "entries": [
+    {
+      "id": "faq-visit-fee",
+      "title": "What is the inspection or visit fee?",
+      "answer": "The visit and inspection charge is Rs. 299. If you go ahead with the repair, this amount is adjusted against the final repair bill.",
+      "needs_human": false,
+      "tags": ["fee", "inspection", "visit", "charge", "kitna", "paise"]
+    },
+    {
+      "id": "faq-price-list",
+      "title": "What are your standard service prices?",
+      "answer": "Standard service charges are: AC service Rs. 599, refrigerator repair from Rs. 499, washing machine repair from Rs. 499, microwave oven repair from Rs. 399, and geyser repair from Rs. 449. Spare parts are billed separately at actual cost.",
+      "needs_human": false,
+      "tags": ["price", "list", "cost", "rates", "repair", "service", "ac", "fridge", "washing", "microwave", "geyser"]
+    },
+    {
+      "id": "faq-exact-cost",
+      "title": "Can you tell me the exact repair cost over the phone?",
+      "answer": "I can't confirm an exact repair cost over the phone; the technician confirms it after diagnosing the appliance. The visit fee is Rs. 299 (adjusted against the bill if you proceed), and standard service charges start at Rs. 399. I will pass this to a human colleague who can discuss an estimate with you.",
+      "needs_human": true,
+      "tags": ["repair", "cost", "quote", "estimate", "price", "exact", "how much", "kitna", "charge"]
+    },
+    {
+      "id": "faq-appliances",
+      "title": "Which appliances do you repair?",
+      "answer": "We repair air conditioners, refrigerators, washing machines, microwave ovens and geysers.",
+      "needs_human": false,
+      "tags": ["appliances", "repair", "ac", "refrigerator", "washing machine", "microwave", "geyser"]
+    },
+    {
+      "id": "faq-reschedule",
+      "title": "Can I reschedule or cancel my visit?",
+      "answer": "Yes. Press 3 during the call to reschedule or press 2 to cancel, or simply tell the agent. Tomorrow's slots are 09:00-11:00, 11:00-13:00, 14:00-16:00 and 16:00-18:00, subject to availability.",
+      "needs_human": false,
+      "tags": ["reschedule", "cancel", "slot", "change", "time", "postpone"]
+    },
+    {
+      "id": "faq-duration",
+      "title": "How long does a repair visit take?",
+      "answer": "Most visits take 60 to 90 minutes including diagnosis. Each appointment is booked inside a two-hour slot window.",
+      "needs_human": false,
+      "tags": ["long", "duration", "time", "hours", "minutes", "take"]
+    },
+    {
+      "id": "faq-parts",
+      "title": "Do you bring spare parts?",
+      "answer": "Technicians carry common spare parts. If a rare part is needed, they will arrange a follow-up visit and inform you before ordering it.",
+      "needs_human": false,
+      "tags": ["parts", "spare", "bring", "replace", "component"]
+    },
+    {
+      "id": "faq-warranty",
+      "title": "Is there a warranty on repairs?",
+      "answer": "Labour carries a 30-day service warranty. Spare parts carry the manufacturer's warranty, usually 3 to 12 months.",
+      "needs_human": false,
+      "tags": ["warranty", "guarantee", "service", "labour", "days"]
+    },
+    {
+      "id": "faq-urgent",
+      "title": "What should I do if there is burning smell, smoke or sparks from the appliance?",
+      "answer": "Please stop using the appliance immediately, switch off its power plug or gas line, and keep everyone away from it. Cases like burning smell, smoke, sparks, gas leak or electric shock are treated as urgent and escalated to a human technician right away.",
+      "needs_human": true,
+      "tags": ["burning", "smell", "smoke", "spark", "fire", "gas", "leak", "shock", "urgent", "emergency"]
+    },
+    {
+      "id": "faq-areas",
+      "title": "Which areas do you serve?",
+      "answer": "We currently serve Andheri, Bandra, Powai, Vikhroli, Thane and Navi Mumbai.",
+      "needs_human": false,
+      "tags": ["areas", "serve", "location", "city", "pincode", "mumbai", "thane"]
+    },
+    {
+      "id": "faq-confirmation-sms",
+      "title": "How will I know when the technician is coming?",
+      "answer": "After this call you will get an SMS with your confirmed slot, technician name and a contact number. A human will call you if anything is unclear.",
+      "needs_human": false,
+      "tags": ["sms", "technician", "coming", "know", "confirmation", "message"]
+    },
+    {
+      "id": "faq-late",
+      "title": "What if the technician is late or does not arrive?",
+      "answer": "If the technician is running more than 20 minutes late, our support team will call you. I will pass late-visit complaints to a human colleague so they can track the visit.",
+      "needs_human": true,
+      "tags": ["late", "delay", "arrive", "technician", "not come", "waiting"]
+    },
+    {
+      "id": "faq-payment",
+      "title": "What payment methods do you accept?",
+      "answer": "You can pay by UPI, credit or debit card, or cash to the technician after the repair. A digital invoice is sent by SMS.",
+      "needs_human": false,
+      "tags": ["payment", "upi", "card", "cash", "pay", "bill"]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "decision_type": "human_handoff",
+    "customer_id": "C001",
+    "visit_id": "V001",
+    "technician_id": null,
+    "slot_id": null,
+    "decision": "sent_to_human_queue",
+    "reason": "Pressed invalid IVR keys 7, 9 — no valid choice saved; manual callback queued",
+    "handoff_reason": "Pressed invalid IVR keys 7, 9 — no valid choice saved; manual callback queued"
+  },
+  {
+    "decision_type": "human_handoff",
+    "customer_id": "C002",
+    "visit_id": "V002",
+    "technician_id": null,
+    "slot_id": null,
+    "decision": "sent_to_human_queue",
+    "reason": "No answer after 3 rings for Vikram Mehta — visit unconfirmed; callback queued for human",
+    "handoff_reason": "No answer after 3 rings for Vikram Mehta — visit unconfirmed; callback queued for human"
+  },
+  {
+    "decision_type": "human_handoff",
+    "customer_id": "C004",
+    "visit_id": "V004",
+    "technician_id": null,
+    "slot_id": null,
+    "decision": "sent_to_human_queue",
+    "reason": "Preferred time slot unclear after clarification — customer said \"Just after lunch only, I'm not sure of the time.\"",
+    "handoff_reason": "Preferred time slot unclear after clarification — customer said \"Just after lunch only, I'm not sure of the time.\""
+  },
+  {
+    "decision_type": "human_handoff",
+    "customer_id": "C006",
+    "visit_id": "V006",
+    "technician_id": "T02",
+    "slot_id": "S1",
+    "decision": "sent_to_human_queue",
+    "reason": "Urgent safety risk reported (burning smell) — immediate human escalation required",
+    "handoff_reason": "Urgent safety risk reported (burning smell) — immediate human escalation required"
+  },
+  {
+    "decision_type": "human_handoff",
+    "customer_id": "C007",
+    "visit_id": "V007",
+    "technician_id": "T02",
+    "slot_id": "S3",
+    "decision": "sent_to_human_queue",
+    "reason": "Customer asked \"How much will the repair cost?\" — exact answer requires a human (faq-exact-cost)",
+    "handoff_reason": "Customer asked \"How much will the repair cost?\" — exact answer requires a human (faq-exact-cost)"
+  }
+]

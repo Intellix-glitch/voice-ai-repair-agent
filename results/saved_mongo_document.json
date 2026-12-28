@@ -1,0 +1,79 @@
+{
+  "_id": "6b31d51ba52b2982123e0e70",
+  "run_id": "20261228-084850-3804bb",
+  "customer_id": "C004",
+  "visit_id": "V004",
+  "customer_name": "Suresh Rao",
+  "phone_masked": "******0004",
+  "test_case": "4",
+  "test_case_title": "Says 'Come sometime after lunch, maybe'",
+  "call_outcome": "needs_human",
+  "final_status": "needs_human",
+  "human_handoff": true,
+  "handoff_reason": "Preferred time slot unclear after clarification — customer said \"Just after lunch only, I'm not sure of the time.\"",
+  "urgent": false,
+  "do_not_call": false,
+  "language": "en",
+  "extracted_json": {
+    "customer_id": "C004",
+    "visit_id": "V004",
+    "language": "en",
+    "appliance_problem": null,
+    "address_landmark": null,
+    "preferred_slot_text": "after lunch",
+    "preferred_slot": null,
+    "preferred_slot_confidence": "low",
+    "urgency": "normal",
+    "urgency_reason": null,
+    "wants_human": false,
+    "do_not_call": false,
+    "wants_cancel": false,
+    "question": null,
+    "notes": null
+  },
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Hello Suresh Rao, this is Home Services calling about tomorrow's repair visit for your geyser. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+      "channel": "voice"
+    },
+    {
+      "speaker": "customer",
+      "text": "[key 3]",
+      "channel": "dtmf"
+    },
+    {
+      "speaker": "agent",
+      "text": "Sure, let's find a new time for you.",
+      "channel": "voice"
+    },
+    {
+      "speaker": "agent",
+      "text": "Could you tell me the appliance problem, a nearby landmark, and your preferred time slot?",
+      "channel": "voice"
+    },
+    {
+      "speaker": "customer",
+      "text": "Come sometime after lunch, maybe.",
+      "channel": "speech"
+    },
+    {
+      "speaker": "agent",
+      "text": "I want to make sure we book the right window. Do you mean 11:00-13:00, 14:00-16:00 (after lunch), or 16:00-18:00?",
+      "channel": "voice"
+    },
+    {
+      "speaker": "customer",
+      "text": "Just after lunch only, I'm not sure of the time.",
+      "channel": "speech"
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm not sure which time window you mean, so I'm passing this to a human colleague who will call you to confirm the time.",
+      "channel": "voice"
+    }
+  ],
+  "rag_interactions": [],
+  "decision_reason": "Preferred time slot unclear after clarification — customer said \"Just after lunch only, I'm not sure of the time.\"",
+  "created_at": "2026-12-28T03:18:51"
+}

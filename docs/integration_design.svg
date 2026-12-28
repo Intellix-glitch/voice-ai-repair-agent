@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="720" viewBox="0 0 1240 720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .b { stroke-width: 1.6; rx: 10; }
+      .ext { fill: #eef6ff; stroke: #2563eb; }
+      .core { fill: #f0fdf4; stroke: #16a34a; }
+      .store { fill: #faf5ff; stroke: #7c3aed; }
+      .obs { fill: #fff8e6; stroke: #d97706; }
+      .t { font-size: 14px; font-weight: 600; fill: #0f172a; }
+      .s { font-size: 11.5px; fill: #334155; }
+      .lbl { font-size: 10.5px; fill: #475569; }
+      .e { stroke: #475569; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+      .dash { stroke-dasharray: 6 5; }
+    </style>
+  </defs>
+  <rect width="1240" height="720" fill="#f8fafc"/>
+  <text x="620" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Integration design — existing booking platform + voice-agent service</text>
+  <text x="620" y="53" text-anchor="middle" font-size="12" fill="#475569">Booking platform remains system of record · agent service adds calls, extraction, scheduling decisions and human handoffs</text>
+
+  <!-- Booking platform -->
+  <rect class="b ext" x="55" y="120" width="300" height="140"/>
+  <text class="t" x="205" y="150" text-anchor="middle">Existing booking platform</text>
+  <text class="s" x="205" y="172" text-anchor="middle">bookings, slots, technicians, CRM</text>
+  <text class="s" x="205" y="190" text-anchor="middle">customer consent / DNC master</text>
+  <text class="s" x="205" y="214" text-anchor="middle">Outbound webhooks:</text>
+  <text class="s" x="205" y="231" text-anchor="middle">booking.confirmed / cancelled /</text>
+  <text class="s" x="205" y="247" text-anchor="middle">rescheduled / human_handoff.created</text>
+
+  <!-- Voice agent service -->
+  <rect class="b core" x="455" y="105" width="330" height="175"/>
+  <text class="t" x="620" y="134" text-anchor="middle">Voice-agent service (this repo)</text>
+  <text class="s" x="620" y="157" text-anchor="middle">FastAPI API + worker queue</text>
+  <text class="s" x="620" y="176" text-anchor="middle">LangGraph: calling → detail ⇄ FAQ → decision → handoff</text>
+  <text class="s" x="620" y="194" text-anchor="middle">LangChain prompts + structured output (ExtractedDetails)</text>
+  <text class="s" x="620" y="212" text-anchor="middle">RAG over FAQ + price list</text>
+  <text class="s" x="620" y="230" text-anchor="middle">Retry/backoff · outbox · idempotency keys</text>
+  <text class="s" x="620" y="248" text-anchor="middle">HMAC-signed webhooks · DLQ</text>
+  <text class="s" x="620" y="266" text-anchor="middle">Batch trigger: POST /api/v1/call-batches</text>
+
+  <!-- Telephony -->
+  <rect class="b ext" x="900" y="120" width="285" height="120"/>
+  <text class="t" x="1042" y="150" text-anchor="middle">Telephony (Twilio / Exotel)</text>
+  <text class="s" x="1042" y="174" text-anchor="middle">Outbound call: IVR menu + speech</text>
+  <text class="s" x="1042" y="192" text-anchor="middle">Webhooks: call.status, call.dtmf,</text>
+  <text class="s" x="1042" y="210" text-anchor="middle">call.speech, call.recording</text>
+
+  <!-- Arrows booking <-> service -->
+  <line class="e" x1="357" y1="160" x2="452" y2="160"/>
+  <text class="lbl" x="405" y="150" text-anchor="middle">REST</text>
+  <line class="e" x1="452" y1="215" x2="357" y2="215"/>
+  <text class="lbl" x="405" y="232" text-anchor="middle">writes back + webhooks</text>
+
+  <!-- Service <-> telephony -->
+  <line class="e" x1="787" y1="150" x2="897" y2="150"/>
+  <text class="lbl" x="842" y="140" text-anchor="middle">place call</text>
+  <line class="e" x1="897" y1="205" x2="787" y2="205"/>
+  <text class="lbl" x="842" y="222" text-anchor="middle">webhooks</text>
+
+  <!-- PostgreSQL -->
+  <rect class="b store" x="120" y="385" width="385" height="150"/>
+  <text class="t" x="312" y="412" text-anchor="middle">PostgreSQL — operational (transactional)</text>
+  <text class="s" x="312" y="434" text-anchor="middle">customers · technicians · visits</text>
+  <text class="s" x="312" y="452" text-anchor="middle">waiting_list · call_responses · final_schedule</text>
+  <text class="s" x="312" y="474" text-anchor="middle">UNIQUE (technician_id, visit_date, slot_id)</text>
+  <text class="s" x="312" y="492" text-anchor="middle">→ same technician slot can never be booked twice</text>
+  <text class="s" x="312" y="512" text-anchor="middle">SQL query: tomorrow's schedule by technician</text>
+
+  <!-- MongoDB -->
+  <rect class="b store" x="560" y="385" width="330" height="150"/>
+  <text class="t" x="725" y="412" text-anchor="middle">MongoDB — documents &amp; logs</text>
+  <text class="s" x="725" y="434" text-anchor="middle">call_transcripts (transcript, extracted_json)</text>
+  <text class="s" x="725" y="452" text-anchor="middle">agent_decision_logs (one-line reasons)</text>
+  <text class="s" x="725" y="474" text-anchor="middle">query: { human_handoff: true }</text>
+  <text class="s" x="725" y="492" text-anchor="middle">→ human queue cases</text>
+  <text class="s" x="725" y="512" text-anchor="middle">PII masked · flexible nested schema</text>
+
+  <!-- LangSmith -->
+  <rect class="b obs" x="940" y="385" width="245" height="150"/>
+  <text class="t" x="1062" y="412" text-anchor="middle">LangSmith</text>
+  <text class="s" x="1062" y="434" text-anchor="middle">traces for every graph run</text>
+  <text class="s" x="1062" y="452" text-anchor="middle">tags: trace:success / trace:failure</text>
+  <text class="s" x="1062" y="474" text-anchor="middle">share 1 successful + 1 failed</text>
+  <text class="s" x="1062" y="492" text-anchor="middle">metadata: run_id, visit_id, case</text>
+
+  <!-- Service to stores -->
+  <line class="e" x1="520" y1="282" x2="330" y2="382"/>
+  <text class="lbl" x="380" y="330">SQLAlchemy</text>
+  <line class="e" x1="625" y1="282" x2="700" y2="382"/>
+  <text class="lbl" x="640" y="330">pymongo</text>
+  <line class="e dash" x1="740" y1="282" x2="1030" y2="382"/>
+  <text class="lbl" x="905" y="330">traces</text>
+
+  <!-- Failure handling strip -->
+  <rect x="55" y="572" width="1130" height="120" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="75" y="598" font-size="13.5" font-weight="700" fill="#0f172a">Failure handling notes</text>
+  <text x="75" y="620" font-size="11.5" fill="#334155">• Webhook retries with backoff (1m/5m/30m/2h/6h) + DLQ; HMAC signature check; idempotency keys on batches, calls and events.</text>
+  <text x="75" y="638" font-size="11.5" fill="#334155">• Slot conflict (UniqueViolation) → rollback, release, human handoff; no auto double-booking. Booking-platform outage → local outbox retried later.</text>
+  <text x="75" y="656" font-size="11.5" fill="#334155">• No answer: 2–3 attempts then human callback; DNC checked before dial and before waiting-list scheduling; partial call drop → save and hand off.</text>
+  <text x="75" y="674" font-size="11.5" fill="#334155">• LLM timeout/bad JSON → retry once → deterministic NLU fallback; RAG miss/low score → say not in FAQ + human; urgent safety issue → escalate immediately.</text>
+</svg>

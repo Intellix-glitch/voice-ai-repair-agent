@@ -1,0 +1,24 @@
+Tomorrow's schedule by technician — visit date 2026-12-29
+Query: sql/schedule_by_technician.sql | rows: 9 | duplicate technician slots: 0
+
+== Imran Shaikh (T02) ==
+  09:00-11:00 [S1]  visit=V006  customer=C006 Farhan Khan  status=escalated_human  reason=Confirmed with urgent safety complaint (burning smell) — slot 09:00-11:00 kept with Imran Shaikh and escalated to a human
+      phone=+91-9876500006  address=8, Crescent Heights, Andheri East
+  11:00-13:00 [S2]  visit=V005  customer=C005 Neha Kulkarni  status=scheduled  reason=Rescheduled on call to 11:00-13:00 with Imran Shaikh
+      phone=+91-9876500005  address=21, Sai Residency, Vikhroli
+  14:00-16:00 [S3]  visit=V007  customer=C007 Lakshmi Menon  status=scheduled  reason=Confirmed on call — visit kept at 14:00-16:00 with Imran Shaikh; also handed to human: Customer asked "How much will the repair cost?" — exact answer requires a human (faq-exact-cost)
+      phone=+91-9876500007  address=14, Tulsi Apartments, Chembur
+  16:00-18:00 [S4]  visit=V010  customer=C010 Amit Patel  status=scheduled  reason=Confirmed on call — visit kept at 16:00-18:00 with Imran Shaikh
+      phone=+91-9876500010  address=18, Harmony Towers, Bandra East
+== Ravi Kumar (T01) ==
+  09:00-11:00 [S1]  visit=(waiting list)  customer=C011 Meera Nair  status=scheduled_from_waitlist  reason=Preferred slot 09:00-11:00 is free — waiting-list priority 1 assigned to Ravi Kumar
+      phone=+91-9876500011  address=3, Hill Road, Bandra West
+  11:00-13:00 [S2]  visit=(waiting list)  customer=C012 Arjun Desai  status=scheduled_from_waitlist  reason=Preferred slot 09:00-11:00 was full — next available 11:00-13:00 assigned to Ravi Kumar
+      phone=+91-9876500012  address=6, Palm Court, Andheri East
+  14:00-16:00 [S3]  visit=(waiting list)  customer=C013 Kavya Iyer  status=scheduled_from_waitlist  reason=Preferred slot 14:00-16:00 is free — waiting-list priority 3 assigned to Ravi Kumar
+      phone=+91-9876500013  address=10, Lake Homes, Powai
+== Sunita Patil (T03) ==
+  09:00-11:00 [S1]  visit=V009  customer=C009 Kavita Joshi  status=scheduled  reason=Confirmed on call — visit kept at 09:00-11:00 with Sunita Patil
+      phone=+91-9876500009  address=9, Shanti Niketan, Powai
+  11:00-13:00 [S2]  visit=(waiting list)  customer=C014 Rohan Gupta  status=scheduled_from_waitlist  reason=Preferred slot 11:00-13:00 is free — waiting-list priority 4 assigned to Sunita Patil
+      phone=+91-9876500014  address=2, River View, Thane
