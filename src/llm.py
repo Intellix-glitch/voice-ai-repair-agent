@@ -15,9 +15,11 @@ _DETAIL_PROMPT_TEXT = (
     "You extract structured visit details from a customer's reply on a repair-service confirmation call.\n"
     "The reply may be English, Hindi (Devanagari) or Hinglish free text/speech.\n"
     "Rules:\n"
-    "- appliance_problem: appliance + symptom (e.g. 'washing machine water leak').\n"
+    "- appliance_problem: short English label 'appliance symptom', even for a Hindi reply "
+    "(e.g. 'refrigerator not cooling'). Never copy the customer's words in Hindi.\n"
     "- address_landmark: nearby landmark exactly as described by the customer.\n"
-    "- preferred_slot: map the time to S1=09:00-11:00, S2=11:00-13:00, S3=14:00-16:00, S4=16:00-18:00.\n"
+    "- preferred_slot: map a clear time with confidence=high to S1=09:00-11:00, S2=11:00-13:00, "
+    "S3=14:00-16:00, S4=16:00-18:00.\n"
     "- If the time is vague/hedged ('after lunch, maybe', 'sometime'), set preferred_slot=null and confidence=low.\n"
     "- urgency=urgent for burning smell, smoke, sparks, gas leak, electric shock or fire.\n"
     "- do_not_call=true for any request to stop calling; wants_cancel=true for refusal/cancellation ('I will not be home').\n"
@@ -78,6 +80,35 @@ _chain = None
 _chain_key: tuple[str, str, str] | None = None
 
 
+def _reconcile(message: str, result: ExtractedDetails, customer_id: str, visit_id: str | None) -> ExtractedDetails:
+    """Keep the LLM's semantic flags, but use the deterministic NLU for the
+    fields that must be stable (language, canonical problem label, slot, landmark).
+
+    The LLM may copy a Hindi problem sentence or miss a clear time phrase, so the
+    rule-based values win when they find something.
+    """
+    rule = heuristic_extract(message, customer_id, visit_id)
+    result.customer_id = customer_id
+    result.visit_id = visit_id
+    result.language = rule.language
+    if rule.appliance_problem:
+        result.appliance_problem = rule.appliance_problem
+    if rule.address_landmark:
+        result.address_landmark = rule.address_landmark
+    if rule.preferred_slot_confidence != "none":
+        result.preferred_slot = rule.preferred_slot
+        result.preferred_slot_confidence = rule.preferred_slot_confidence
+        result.preferred_slot_text = rule.preferred_slot_text or result.preferred_slot_text
+    # Guardrail flags must never be lost by the model.
+    result.do_not_call = result.do_not_call or rule.do_not_call
+    result.wants_cancel = result.wants_cancel or rule.wants_cancel
+    result.question = result.question or rule.question
+    if rule.urgency == "urgent":
+        result.urgency = "urgent"
+        result.urgency_reason = result.urgency_reason or rule.urgency_reason
+    return result
+
+
 def extract_details(message: str, customer_id: str, visit_id: str | None = None) -> tuple[ExtractedDetails, str]:
     """Return (ExtractedDetails, engine_used). Falls back to offline heuristics on error."""
     global _chain, _chain_key
@@ -91,8 +122,7 @@ def extract_details(message: str, customer_id: str, visit_id: str | None = None)
             result: ExtractedDetails = _chain.invoke(
                 {"message": message, "customer_id": customer_id, "visit_id": visit_id}
             )
-            result.customer_id = customer_id
-            result.visit_id = visit_id
+            result = _reconcile(message, result, customer_id, visit_id)
             return result, config.llm_engine_name(provider)
         except Exception as exc:  # pragma: no cover - requires API key / network
             print(f"[warn] LangChain extraction failed ({exc}); using offline NLU")
